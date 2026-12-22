@@ -1479,3 +1479,18 @@
 		}
 	}
 }
+
+@include media-breakpoint-up(lg) {
+	.header--main .site-header__logo img {
+		width: auto;
+		height: 75px;
+		max-width: none;
+		max-height: none;
+	}
+}
+
+@include media-breakpoint-only(lg) {
+	.header--main .site-header__main-inner {
+		gap: 15px;
+	}
+}
