@@ -835,7 +835,6 @@ body.mobile-menu-open {
     }
 
     &__main-inner {
-      flex-wrap: wrap;
       min-height: 66px;
       padding-top: 7px;
       padding-bottom: 7px;
@@ -851,18 +850,59 @@ body.mobile-menu-open {
 
     &__search {
       display: none;
-      order: 1;
-      flex: 0 0 100%;
       max-width: none;
       height: 46px;
-
-      &.is-open {
-        display: flex;
-      }
 
       input {
         padding: 0 8px;
         font-size: 16px;
+      }
+    }
+
+    &__search-dialog {
+      position: fixed;
+      inset: 0;
+      margin: 16vh auto auto;
+      margin-top: 16dvh;
+      width: min(440px, 94vw);
+      max-width: none;
+      padding: 0 12px 16px;
+      overflow: visible;
+      border: 0;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
+
+      &::backdrop {
+        background: rgba(0, 0, 0, .55);
+      }
+
+      .site-header__search {
+        display: flex;
+      }
+
+      .site-header__search:focus-within {
+        border-color: $main-orange;
+      }
+    }
+
+    &__search-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      color: $main-black;
+      font-size: 18px;
+
+      button {
+        width: 44px;
+        height: 44px;
+        margin-right: -8px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 28px;
+        line-height: 1;
       }
     }
 
@@ -1194,5 +1234,10 @@ body.mobile-menu-open {
 }
 
 body.login-modal-open {
+  overflow: hidden;
+}
+
+
+html:has(.site-header__search-dialog[open]) {
   overflow: hidden;
 }

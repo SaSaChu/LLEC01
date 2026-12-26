@@ -261,27 +261,42 @@ function initMobileSearch() {
 
   const input = panel.querySelector('input');
   const mobile = window.matchMedia('(max-width: 767.98px)');
-  panel.id = 'header-search';
+  const dialog = document.createElement('dialog');
+  dialog.id = 'header-search';
+  dialog.className = 'site-header__search-dialog';
+  dialog.setAttribute('aria-labelledby', 'header-search-title');
+  dialog.innerHTML = `
+    <div class="site-header__search-heading">
+      <strong id="header-search-title">搜尋商品</strong>
+      <button type="button" aria-label="關閉搜尋">×</button>
+    </div>`;
+  panel.after(dialog);
   input.setAttribute('aria-label', '搜尋商品關鍵字');
-  toggle.setAttribute('aria-controls', panel.id);
+  toggle.setAttribute('aria-controls', dialog.id);
+  toggle.setAttribute('aria-haspopup', 'dialog');
+  toggle.setAttribute('aria-expanded', 'false');
 
-  function setOpen(open) {
-    panel.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? '收合搜尋' : '搜尋');
-    if (open) input.focus();
-  }
-
-  setOpen(false);
-  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
-  document.addEventListener('click', event => {
-    if (!toggle.contains(event.target) && !panel.contains(event.target)) setOpen(false);
+  toggle.addEventListener('click', () => {
+    if (!mobile.matches || dialog.open) return;
+    dialog.append(panel);
+    dialog.showModal();
+    toggle.setAttribute('aria-expanded', 'true');
+    input.focus();
   });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && panel.classList.contains('is-open')) {
-      setOpen(false);
-      toggle.focus();
+
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) {
+      dialog.close();
     }
   });
-  mobile.addEventListener('change', () => setOpen(false));
+  dialog.addEventListener('close', () => {
+    dialog.before(panel);
+    toggle.setAttribute('aria-expanded', 'false');
+    if (mobile.matches) toggle.focus();
+  });
+  mobile.addEventListener('change', () => dialog.close());
 }
