@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initLoginModal();
     initHeaderCategory();
+    initMobileSearch();
     return;
   }
 
@@ -48,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
       initMobileMenu();
       initLoginModal();
       initHeaderCategory();
+      initMobileSearch();
 
     })
     .catch(error => {
@@ -250,4 +252,36 @@ function initLoginModal() {
       closeModal();
     }
   });
+}
+
+function initMobileSearch() {
+  const toggle = document.querySelector('.site-header__icon-btn--search');
+  const panel = document.querySelector('.site-header__search');
+  if (!toggle || !panel) return;
+
+  const input = panel.querySelector('input');
+  const mobile = window.matchMedia('(max-width: 767.98px)');
+  panel.id = 'header-search';
+  input.setAttribute('aria-label', '搜尋商品關鍵字');
+  toggle.setAttribute('aria-controls', panel.id);
+
+  function setOpen(open) {
+    panel.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '收合搜尋' : '搜尋');
+    if (open) input.focus();
+  }
+
+  setOpen(false);
+  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target) && !panel.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  mobile.addEventListener('change', () => setOpen(false));
 }

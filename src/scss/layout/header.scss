@@ -835,6 +835,7 @@ body.mobile-menu-open {
     }
 
     &__main-inner {
+      flex-wrap: wrap;
       min-height: 66px;
       padding-top: 7px;
       padding-bottom: 7px;
@@ -850,6 +851,34 @@ body.mobile-menu-open {
 
     &__search {
       display: none;
+      order: 1;
+      flex: 0 0 100%;
+      max-width: none;
+      height: 46px;
+
+      &.is-open {
+        display: flex;
+      }
+
+      input {
+        padding: 0 8px;
+        font-size: 16px;
+      }
+    }
+
+    &__search-category {
+      min-width: 80px;
+      padding: 0;
+    }
+
+    &__search-category-toggle {
+      gap: 4px;
+      padding: 0 8px;
+    }
+
+    &__search-submit {
+      min-width: 56px;
+      margin: 4px;
     }
 
     &__icons {
