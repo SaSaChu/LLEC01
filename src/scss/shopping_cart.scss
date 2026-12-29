@@ -423,6 +423,12 @@ main {
 							&.btn-xxl {
 								padding-right: .5rem;
 								padding-left: .5rem;
+
+								@include media-breakpoint-between(lg, xxl) {
+									font-size: 14px;
+									padding-inline: 3px;
+									white-space: nowrap;
+								}
 							}
 						}
 					}
@@ -2718,3 +2724,60 @@ main {
 	}
 }
 
+
+
+@include media-breakpoint-only(lg) {
+	main .shopping_cart_list {
+		.cart_list_tip p,
+		.web_list_content_header {
+			font-size: 14px;
+		}
+		.cart_list_tip #del-all {
+			font-size: 14px !important;
+			padding: 6px 12px;
+		}
+		.web_list_cart .check_label {
+			zoom: .84;
+		}
+		.web_list_cart .info_field .card-body {
+			padding: 4px 10px;
+		}
+		.web_list_cart .cart-list-item.py-3 {
+			padding-block: 12px !important;
+		}
+
+		.cart_list_content .web_list_cart .web_list_content_body {
+			.info_field h5,
+			.offer_field .offer_item {
+				font-size: 14px;
+			}
+			.info_field .change_btn {
+				font-size: 13px;
+			}
+			.offer_field .offer_tag {
+				width: 88px;
+				padding: 3px 6px;
+				font-size: 12px;
+			}
+			.price_symbol span {
+				font-size: 13px;
+			}
+			.count_field .count_btn {
+				max-width: 26px;
+				height: 26px;
+				font-size: 14px;
+			}
+			.count_field .count_value {
+				max-width: 38px;
+				height: 26px;
+				margin: 0 5px;
+				font-size: 14px;
+			}
+			.action_field button.btn-xxl {
+				width: 60px;
+				font-size: 12px;
+				padding-block: 4px;
+			}
+		}
+	}
+}
