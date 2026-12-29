@@ -280,6 +280,7 @@ function initMobileSearch() {
     if (!mobile.matches || dialog.open) return;
     dialog.append(panel);
     dialog.showModal();
+    input.focus();
     toggle.setAttribute('aria-expanded', 'true');
   });
 

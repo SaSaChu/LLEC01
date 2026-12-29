@@ -880,10 +880,6 @@ body.mobile-menu-open {
       .site-header__search {
         display: flex;
       }
-
-      .site-header__search:has(input:focus) {
-        border-color: $main-orange;
-      }
     }
 
     &__search-heading {
