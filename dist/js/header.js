@@ -281,7 +281,6 @@ function initMobileSearch() {
     dialog.append(panel);
     dialog.showModal();
     toggle.setAttribute('aria-expanded', 'true');
-    input.focus();
   });
 
   dialog.querySelector('button').addEventListener('click', () => dialog.close());

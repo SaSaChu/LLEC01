@@ -881,7 +881,7 @@ body.mobile-menu-open {
         display: flex;
       }
 
-      .site-header__search:focus-within {
+      .site-header__search:has(input:focus) {
         border-color: $main-orange;
       }
     }
